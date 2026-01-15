@@ -1,127 +1,147 @@
-# Full Stack MERN (React + Node + DynamoDB) Coding Assignment
+# Task Management App
 
-## 🧪 PURPOSE:
-To assess how the candidate:
-- structures a small full-stack project
-- uses modern React and Node.js effectively
-- integrates with AWS DynamoDB (via SDK)
-- approaches problem solving, async handling, and error management
-- writes clean, readable, and testable code
+A full-stack **Task Management** application built with:
 
-Candidates may use docs, StackOverflow, and any reference materials.
+- **Frontend:** React + Vite  
+- **Backend:** Node.js + Express  
+- **Database:** DynamoDB Local (via AWS SDK v3)  
+- **Features:** CRUD, edit/delete tasks, pagination, completed status, table layout  
 
-## 📄 ASSIGNMENT OVERVIEW
+---
 
-Build a simple Task Manager application with the following features:
+## Features
 
-1. Frontend (React):
-  - Display all tasks (title, status)
-  - Form to add new task (title, optional description)
-  - Mark task as complete/incomplete
-  - Delete task
+- Create, Read, Update, and Delete tasks  
+- Tasks have:
+  - `id` (UUID)  
+  - `title`  
+  - `completed` (boolean)  
+  - `createdAt` (timestamp)  
+- **Table view** with **Edit** and **Delete** icons  
+- **Pagination** support  
+- Form is **centered on page**  
+- CORS enabled for React frontend  
 
-2. Backend (Node.js):
-  - Expose REST endpoints:
-    - GET /tasks
-    - POST /tasks
-    - PUT /tasks/:id
-    - DELETE /tasks/:id
-  - Connect to DynamoDB using AWS SDK
+---
 
-3. Database (DynamoDB):
-  - Table: tasks
-    - id (string, UUID)
-    - title (string)
-    - description (string, optional)
-    - status (string: 'pending' | 'done')
-    - createdAt (ISO string)
+## Project Structure
 
-Optional (Bonus):
-- Add pagination support
-- Add userId for multi-user support
-- Add environment-based config (dev/prod)
-
-
-## 📂 FILE STRUCTURE (Suggested)
-```
 project-root/
-├── client/ (React)
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── api/ (optional)
-│   │   ├── App.js
-│   │   └── index.js
-├── server/ (Node.js)
-│   ├── index.js
-│   ├── routes/
-│   ├── controllers/
-│   ├── db/
-│   │   └── dynamodb.js
-│   └── utils/
-├── .env.template
+├── client/ # React + Vite frontend
+│ ├── src/
+│ │ ├── api/ # Axios API calls
+│ │ ├── components/ # TaskForm, TaskList, TaskItem
+│ │ ├── pages/ # Home page
+│ │ ├── App.jsx
+│ │ └── main.jsx
+│ ├── package.json
+│ └── .env # VITE_API_URL=http://localhost:3003/api/tasks
+
+├── server/ # Node.js + Express backend
+│ ├── index.js
+│ ├── routes/
+│ ├── controllers/
+│ ├── db/
+│ │ └── dynamodb.js
+│ └── utils/
 ├── README.md
 └── package.json
-```
-
-## 🔧 TECHNICAL EXPECTATIONS
-
-Frontend:
-- React functional components
-- useState, useEffect, and fetch or axios
-- Minimal styling required (Tailwind/Bootstrap/plain OK)
-
-Backend:
-- Node.js + Express
-- REST API with proper status codes
-- Error handling
-- DynamoDB integration via AWS SDK v3 (preferred)
-- Use UUID for task ID generation
-
-Other:
-- Use .env for secrets (AWS keys if mocked/real used)
-- Provide sample test data or seeding logic if time permits
-- GitHub repo with meaningful commits is ideal
 
 
-## 📝 SUBMISSION INSTRUCTIONS
+---
 
-- Fork or clone the provided repo
-- Complete the assignment within the given time (2–3 hours)
-- Push your code to a private repo (GitHub/GitLab)
-- Share the repo link + README with instructions to run locally
-- Optionally record a 5–10 min video explaining your approach
+## Prerequisites
 
-## ▶️ FULL SETUP & RUN INSTRUCTIONS
+- Node.js >= 18  
+- NPM >= 9  
+- Docker (for DynamoDB Local)  
 
-1. Install dependencies:
-   `cd client && npm install`
-   `cd ../server && npm install`
+---
 
-2. Setup environment variables:
-   - Create a `.env` file in the root directory
-   - Copy content from `.env.template`
-   - Add your AWS credentials (or leave blank if mocking)
+## Installation Steps
 
-3. Start backend:
-   `cd server && npm start`
+### 1. Start DynamoDB Local
 
-4. Start frontend:
-   `cd client && npm start`
+```bash
+docker run -p 8000:8000 amazon/dynamodb-local
 
-5. Open http://localhost:3000 in your browser to access the app.
+### 2. Backend Setup (Node.js + Express)
 
-6. If using mock DynamoDB (optional):
-   - Install Docker and run `dynamodb-local` container
-   - Point your SDK config to the local endpoint
+cd server
+npm install express dotenv uuid cors @aws-sdk/client-dynamodb @aws-sdk/lib-dynamodb
 
 
-## 🧑‍⚖️ GRADING RUBRIC (Internal)
+Optional dev dependency for auto-reload:
 
-1. Project structure & modularity – 20%
-2. Working REST API with basic CRUD – 25%
-3. Frontend interaction with API – 20%
-4. DynamoDB integration – 15%
-5. Code readability & error handling – 10%
-6. Optional bonus features – 10%
-*/
+npm install --save-dev nodemon
+
+
+Add scripts in package.json:
+
+"scripts": {
+  "start": "node index.js",
+  "dev": "nodemon index.js"
+}
+
+
+Create .env file:
+
+TASK_TABLE=Tasks
+AWS_REGION=us-east-1
+AWS_ACCESS_KEY_ID=dummy
+AWS_SECRET_ACCESS_KEY=dummy
+
+
+Run backend:
+
+npm start
+# or for development
+npm run dev
+
+
+Backend runs at: http://localhost:3003
+
+### - 3. Frontend Setup (React + Vite)
+cd client
+npm install react react-dom react-icons axios
+npm create vite@latest .   # choose React + JSX
+npm install
+
+
+Create .env file:
+
+VITE_API_URL=http://localhost:3003/api/tasks
+
+
+Run frontend:
+
+npm run dev
+
+
+Open browser: http://localhost:5173
+
+Usage
+
+Add a new task using the form
+
+View tasks in table format
+
+Edit or delete tasks using the icons
+
+Toggle completion with the checkbox
+
+Navigate pages using Next Page button
+
+API Endpoints
+Method	Endpoint	Description
+GET	/api/tasks	List tasks (supports limit & lastKey)
+GET	/api/tasks/:id	Get a single task
+POST	/api/tasks	Create a task
+PUT	/api/tasks/:id	Update a task
+DELETE	/api/tasks/:id	Delete a task
+
+### - Notes
+
+CORS is enabled for frontend (http://localhost:5173)
+
+DynamoDB Local ignores credentials, but AWS SDK v3 requires dummy keys

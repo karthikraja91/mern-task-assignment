@@ -1,0 +1,17 @@
+# Node modules
+/client/node_modules
+/server/node_modules
+
+# Environment files
+/client/.env
+/server/.env
+
+# Vite / React cache
+/client/dist
+/client/.vite
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
