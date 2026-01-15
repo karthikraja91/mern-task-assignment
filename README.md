@@ -24,31 +24,6 @@ A full-stack **Task Management** application built with:
 
 ---
 
-## Project Structure
-
-project-root/
-├── client/ # React + Vite frontend
-│ ├── src/
-│ │ ├── api/ # Axios API calls
-│ │ ├── components/ # TaskForm, TaskList, TaskItem
-│ │ ├── pages/ # Home page
-│ │ ├── App.jsx
-│ │ └── main.jsx
-│ ├── package.json
-│ └── .env # VITE_API_URL=http://localhost:3003/api/tasks
-
-├── server/ # Node.js + Express backend
-│ ├── index.js
-│ ├── routes/
-│ ├── controllers/
-│ ├── db/
-│ │ └── dynamodb.js
-│ └── utils/
-├── README.md
-└── package.json
-
-
----
 
 ## Prerequisites
 
